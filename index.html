@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STATIX v7.2 — Command Center</title>
+<link rel="icon" type="image/x-icon" href="potoaja.ico?v=1">
+<link rel="icon" type="image/png" sizes="256x256" href="potoaja.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="potoaja-180.png">
+<meta name="theme-color" content="#0a0f0a">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0f0a;--panel:#152215;--panel2:#1d2f1d;--line:#3d6b3d;--line2:#5a8f5a;--txt:#e8f5e8;--dim:#8fae8f;--acc:#d4af37;--fx:#8b0000;--glow:#00ff41;--bgGlow:#16301a;--fxGlow:rgba(139,0,0,.12)}
@@ -21,14 +25,9 @@ body.no-glow .ar-mask,body.no-glow .talk,body.no-glow .dot,body.no-glow .micbtn:
 body.no-glow .g-fg{filter:none}body.no-glow .clockbox .c,body.no-glow #coreState{text-shadow:none}
 body.no-matrix #matrixCanvas{display:none!important}
 body.side-hide .sidebar{display:none}body.agents-detail .adesc{display:block}
-
-/* ================= LIGHTNING DOOM ================= */
 .lightning{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(1200px 500px at 50% -10%,rgba(0,255,65,.30),transparent 60%),linear-gradient(180deg,rgba(232,245,232,.22),transparent 35%)}
 .lightning.flash{animation:ltFlash .8s ease-out}
 @keyframes ltFlash{0%{opacity:0}8%{opacity:.85}16%{opacity:.15}26%{opacity:.65}40%{opacity:.05}55%{opacity:.35}100%{opacity:0}}
-/* =================================================== */
-
-/* ================= CINEMATIC INTRO ================= */
 .intro-overlay{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transition:opacity 1.2s ease}
 .intro-overlay.hidden{opacity:0;pointer-events:none}
 .intro-reactor{position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center}
@@ -53,15 +52,9 @@ body.side-hide .sidebar{display:none}body.agents-detail .adesc{display:block}
 @keyframes ir-load-bar{0%{left:-100%}100%{left:100%}}
 .boot-sequence .ir-core{animation:ir-pulse 1.5s infinite ease-in-out,ir-core-appear .6s ease forwards;animation-delay:1.8s}
 @keyframes ir-core-appear{to{transform:scale(1);opacity:1}}
-/* =================================================== */
-
-/* ================= PARTICLES ================= */
 .particles{position:fixed;inset:0;pointer-events:none;z-index:0}
 .particle{position:absolute;width:2px;height:2px;background:var(--acc);border-radius:50%;opacity:.25;animation:float 20s infinite}
 @keyframes float{0%,100%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.25}90%{opacity:.25}100%{transform:translateY(-100vh) rotate(720deg);opacity:0}}
-/* =================================================== */
-
-/* ================= TOAST ================= */
 .toast-notification{position:fixed;top:20px;right:20px;background:linear-gradient(135deg,rgba(29,47,29,.92),rgba(21,34,21,.92));border:1px solid var(--acc);border-radius:12px;padding:14px 18px;box-shadow:0 8px 32px rgba(212,175,55,.3);animation:slideInRight .3s ease;z-index:10000;max-width:340px;font-size:12px;display:flex;gap:10px;align-items:flex-start;backdrop-filter:blur(10px)}
 .toast-notification.success{border-color:#4ade80;box-shadow:0 8px 32px rgba(74,222,128,.25)}
 .toast-notification.error{border-color:var(--fx);box-shadow:0 8px 32px rgba(139,0,0,.45)}
@@ -69,9 +62,6 @@ body.side-hide .sidebar{display:none}body.agents-detail .adesc{display:block}
 .toast-notification .body b{color:var(--acc);display:block;margin-bottom:3px;letter-spacing:1px;font-size:10px}
 .toast-notification .body span{color:var(--txt);line-height:1.4}
 @keyframes slideInRight{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
-/* =================================================== */
-
-/* ================= AGENT EQUALIZER ================= */
 .agent-status-indicator{display:flex;gap:2px;align-items:flex-end;height:18px;margin-left:auto;flex-shrink:0}
 .agent-status-indicator span{display:block;width:3px;border-radius:2px;background:var(--acc);opacity:.45;animation:wb 1.4s ease-in-out infinite}
 .agent-status-indicator span:nth-child(2){animation-delay:.12s}
@@ -83,8 +73,6 @@ body.side-hide .sidebar{display:none}body.agents-detail .adesc{display:block}
 .agent-status-indicator.active span:nth-child(3){animation-delay:.16s}
 .agent-status-indicator.active span:nth-child(4){animation-delay:.24s}
 .agent-status-indicator.active span:nth-child(5){animation-delay:.32s}
-/* =================================================== */
-
 .app{display:flex;min-height:100vh;position:relative;z-index:2}
 .sidebar{width:230px;background:linear-gradient(180deg,var(--panel2),var(--bg));border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;flex-shrink:0;overflow-y:auto;max-height:100vh}
 .sidebar::-webkit-scrollbar{width:4px}
@@ -147,9 +135,12 @@ body.talking .micbtn{background:radial-gradient(circle,#3a0d0d,#200606);color:#f
 .drop select{background:var(--panel);color:var(--txt);border:1px solid var(--line2);border-radius:6px;font-size:10px;padding:3px;cursor:pointer}
 .dbtn{width:100%;margin-top:8px;padding:7px;border-radius:7px;border:1px solid var(--fx);background:transparent;color:#ff6b6b;font-size:10px;cursor:pointer;transition:all .2s}
 .dbtn:hover{background:var(--fx);color:#fff}
-.gtop{display:grid;grid-template-columns:250px 1fr 300px;gap:10px}
-.gmid{display:grid;grid-template-columns:1.4fr 1fr 300px;gap:10px}
-.gbot{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}
+.gtop{display:grid;grid-template-columns:250px 1fr 300px;gap:10px;align-items:start}
+.gmid{display:grid;grid-template-columns:1.4fr 1fr 300px;gap:10px;align-items:start}
+.gbot{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;align-items:start}
+.gmid>.panel:last-child{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start}
+.gmid>.panel:last-child h3{grid-column:1/-1;margin-bottom:2px}
+.gmid>.panel:last-child .qbtn{margin-bottom:0}
 .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:12px;position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
 .panel:hover{border-color:var(--line2);box-shadow:0 4px 24px rgba(0,0,0,.35)}
 .panel::before{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:.6;background:linear-gradient(var(--acc),var(--acc)) top left/14px 2px,linear-gradient(var(--acc),var(--acc)) top left/2px 14px,linear-gradient(var(--acc),var(--acc)) bottom right/14px 2px,linear-gradient(var(--acc),var(--acc)) bottom right/2px 14px;background-repeat:no-repeat;transition:opacity .3s}
@@ -162,22 +153,9 @@ body.talking .micbtn{background:radial-gradient(circle,#3a0d0d,#200606);color:#f
 .crow:hover{border-color:var(--line2);transform:translateX(2px);box-shadow:0 0 10px rgba(0,255,65,.12)}
 .crow .ic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid var(--line2)}
 .crow b{font-size:11px;display:block}.crow small{font-size:9px;color:var(--dim)}
-.sphere-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px}
-
-/* ================= DOOM MASK REACTOR ================= */
+.sphere-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px}
 .arc-reactor{position:relative;width:250px;height:250px;display:flex;align-items:center;justify-content:center;will-change:transform}
 .ar-mask{position:relative;z-index:10;filter:drop-shadow(0 0 16px rgba(0,255,65,.5));animation:ar-pulse 2.4s infinite ease-in-out}
-.mask-eye{fill:#00ff41;transform-box:fill-box;transform-origin:center;animation:maskBlink 4.5s infinite}
-.mask-eye.r{animation-delay:.06s}
-@keyframes maskBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
-.mouth-slit{stroke:#00ff41;opacity:.5}
-body.st-listening .mask-eye{fill:#fde047}
-body.st-listening .mouth-slit{stroke:#fde047}
-body.st-listening .ar-mask{filter:drop-shadow(0 0 20px rgba(253,224,71,.6))}
-body.st-speaking .mask-eye,body.st-recording .mask-eye,body.talking .mask-eye{fill:#ff3344}
-body.st-speaking .mouth-slit,body.st-recording .mouth-slit,body.talking .mouth-slit{stroke:#ff3344;animation:mouthTalk .3s infinite alternate}
-body.st-speaking .ar-mask,body.st-recording .ar-mask,body.talking .ar-mask{filter:drop-shadow(0 0 22px rgba(255,51,68,.65))}
-@keyframes mouthTalk{from{opacity:.3}to{opacity:1}}
 .ar-ring{position:absolute;border-radius:50%}
 .ar-ring-1{width:150px;height:150px;border:4px solid #b8860b;border-top:4px solid #00ff41;animation:spin 3s linear infinite;box-shadow:0 0 15px rgba(212,175,55,.6)}
 .ar-ring-2{width:190px;height:190px;border:2px dashed #00ff41;animation:spinR 5s linear infinite;opacity:.6}
@@ -185,8 +163,6 @@ body.st-speaking .ar-mask,body.st-recording .ar-mask,body.talking .ar-mask{filte
 .ar-coils{position:absolute;width:110px;height:110px;display:flex;align-items:center;justify-content:center;z-index:5}
 .ar-coil{position:absolute;width:12px;height:25px;background:#b8860b;border-radius:3px;box-shadow:0 0 8px #d4af37}
 @keyframes ar-pulse{0%,100%{transform:scale(.95);opacity:.9}50%{transform:scale(1.05);opacity:1}}
-
-/* ============ 🌑 VOID ARC REACTOR (CENTER ONLY) 🌑 ============ */
 .void-core{--vc:var(--glow);width:120px;height:120px;flex-shrink:0}
 body.st-listening .void-core{--vc:#fde047}
 body.st-speaking .void-core,body.st-recording .void-core,body.talking .void-core{--vc:#ff3344}
@@ -201,9 +177,6 @@ body.no-glow .void-core *{box-shadow:none!important;filter:none!important}
 .vc-swirl{inset:18px;background:conic-gradient(from 0deg,transparent 0 55%,var(--vc) 80%,transparent 95%);opacity:.16;animation:spinR 5.5s linear infinite}
 .vc-pupil{left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0%,var(--vc) 50%,transparent 78%);box-shadow:0 0 12px var(--vc);animation:vcPulse 2.4s ease-in-out infinite}
 @keyframes vcPulse{0%,100%{transform:scale(.85);opacity:.75}50%{transform:scale(1.2);opacity:1}}
-/* ======================================================== */
-/* ======================================================= */
-
 #coreState{margin-top:12px;font-size:13px;letter-spacing:4px;color:var(--acc);text-shadow:0 0 12px var(--acc);font-family:'Orbitron',monospace;font-weight:700}
 .fitem{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 8px;margin-bottom:6px;animation:slidein .4s ease;transition:border-color .2s}
 .fitem:hover{border-color:var(--line2)}
@@ -282,23 +255,11 @@ body.st-listening .mini span,body.st-speaking .mini span,body.talking .mini span
 @keyframes scan{0%{left:-40%}100%{left:110%}}@keyframes stream{to{background-position:200% 0}}
 @keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(max-width:1150px){.gtop,.gmid,.gbot{grid-template-columns:1fr}.sidebar{display:none}}
-
-/* ========================================================= */
-/* ============ 🚀 JARVIS UPGRADES (FIXED & POLISHED) 🚀 ============ */
-/* ========================================================= */
-
-/* --- Matrix rain background (full screen, subtle) --- */
 #matrixCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:.06}
-
-/* --- Horizontal scanline sweep (soft) --- */
 .scanline-overlay{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,transparent 0%,rgba(0,255,65,.04) 50%,transparent 100%);background-size:100% 6px;animation:scanMove 9s linear infinite;opacity:.35}
 @keyframes scanMove{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
-
-/* --- Ripple click effect --- */
 .ripple{position:absolute;border-radius:50%;background:rgba(212,175,55,.5);transform:scale(0);animation:rippleAnim .6s linear;pointer-events:none}
 @keyframes rippleAnim{to{transform:scale(4);opacity:0}}
-
-/* --- Command Palette (Ctrl+K) --- */
 .cmd-palette-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:9998;display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
 .cmd-palette-overlay.open{display:flex;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -317,8 +278,6 @@ body.st-listening .mini span,body.st-speaking .mini span,body.talking .mini span
 .cmd-item .txt b{display:block;color:var(--txt);font-size:12px;margin-bottom:2px}
 .cmd-item .txt small{color:var(--dim);font-size:9px}
 .cmd-item .tag{margin-left:auto;font-size:8px;color:var(--acc);border:1px solid var(--line2);padding:1px 6px;border-radius:4px;font-family:'Share Tech Mono',monospace}
-
-/* --- Mini radar (fixed bottom-right, subtle) --- */
 .radar-widget{width:90px;height:90px;opacity:.45;transition:opacity .3s}
 .radar-widget:hover{opacity:.9}
 .radar-circle{position:absolute;border-radius:50%;border:1px solid var(--acc);opacity:.35}
@@ -327,51 +286,113 @@ body.st-listening .mini span,body.st-speaking .mini span,body.talking .mini span
 @keyframes radarSweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .radar-dot{position:absolute;width:4px;height:4px;background:var(--acc);border-radius:50%;box-shadow:0 0 6px var(--acc);animation:radarBlink 2s infinite}
 @keyframes radarBlink{0%,100%{opacity:1}50%{opacity:.25}}
-
-/* --- Holographic tooltip --- */
 [data-tooltip]{position:relative}
 [data-tooltip]::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);background:linear-gradient(180deg,rgba(29,47,29,.97),rgba(21,34,21,.97));border:1px solid var(--acc);color:var(--txt);padding:5px 10px;border-radius:6px;font-size:9px;letter-spacing:1px;white-space:nowrap;pointer-events:none;opacity:0;transition:all .2s ease;z-index:1000;box-shadow:0 4px 18px rgba(212,175,55,.25);font-family:'Rajdhani',sans-serif;font-weight:600}
 [data-tooltip]:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* --- Glow text utility --- */
 .glow-text{animation:textGlow 2.4s ease-in-out infinite alternate}
 @keyframes textGlow{from{text-shadow:0 0 6px var(--acc),0 0 12px rgba(212,175,55,.5)}to{text-shadow:0 0 10px var(--acc),0 0 22px var(--glow),0 0 32px rgba(0,255,65,.4)}}
-
-/* --- Live pulse on connected engines --- */
 @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .lcard.on .ic{animation:livePulse 2.2s infinite}
-
-/* --- Status dot breathing --- */
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 .chip .dot{animation:blink 1.6s infinite,breathe 2s infinite}
-
-/* --- Skeleton loading utility --- */
 .skeleton{background:linear-gradient(90deg,var(--panel) 25%,var(--panel2) 50%,var(--panel) 75%);background-size:200% 100%;animation:skeletonLoad 1.5s infinite;border-radius:4px}
 @keyframes skeletonLoad{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-/* --- Glitch on error --- */
 .error-glitch{animation:glitch .3s infinite}
 @keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}}
-
-/* --- Global smooth scrollbar --- */
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--line2),var(--line));border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:var(--acc)}
-
-/* --- Focus glow on agent cards handled above; keep hover lift on buttons --- */
 button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
-
+.gate-overlay{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 420px at 85% 110%,var(--fxGlow),transparent 60%),radial-gradient(1100px 520px at 70% -10%,var(--bgGlow) 0%,transparent 60%),var(--bg);transition:opacity .7s ease}
+.gate-overlay::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(60deg,rgba(212,175,55,.02) 0 1px,transparent 1px 14px)}
+.gate-overlay.hide{opacity:0;pointer-events:none}
+.gate-box{position:relative;width:380px;max-width:92vw;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:12px;padding:28px 26px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+.gate-box::before{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(var(--acc),var(--acc)) top left/16px 2px,linear-gradient(var(--acc),var(--acc)) top left/2px 16px,linear-gradient(var(--acc),var(--acc)) bottom right/16px 2px,linear-gradient(var(--acc),var(--acc)) bottom right/2px 16px;background-repeat:no-repeat}
+.gate-box::after{content:'';position:absolute;top:0;left:-40%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--glow),transparent);animation:scan 5s linear infinite}
+.gate-reactor{position:relative;width:96px;height:96px;margin:0 auto 16px}
+.gr-ring{position:absolute;border-radius:50%}
+.gr1{inset:0;border:2px solid transparent;border-top-color:var(--glow);border-right-color:var(--glow);animation:spin 2.6s linear infinite;filter:drop-shadow(0 0 6px var(--glow))}
+.gr2{inset:14px;border:1px dashed var(--acc);animation:spinR 5s linear infinite;opacity:.7}
+.gr-core{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--glow) 45%,transparent 75%);box-shadow:0 0 18px var(--glow);animation:vcPulse 2.2s ease-in-out infinite}
+.gate-title{font-family:'Cinzel',serif;font-weight:900;font-size:19px;letter-spacing:5px;color:var(--acc);text-shadow:0 0 16px rgba(212,175,55,.5)}
+.gate-sub{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--dim);margin:6px 0 18px}
+.gate-field{text-align:left;margin-bottom:10px}
+.gate-field span{display:block;font-size:8px;letter-spacing:2px;color:var(--dim);margin-bottom:5px;font-family:'Share Tech Mono',monospace}
+.gate-input{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:11px;color:var(--txt);font-family:'Orbitron',monospace;font-size:13px;letter-spacing:4px;text-align:center;outline:none;transition:.2s}
+.gate-input:focus{border-color:var(--acc);box-shadow:0 0 14px rgba(212,175,55,.25)}
+.gate-btn{width:100%;margin-top:6px;padding:11px;border:none;border-radius:8px;background:var(--acc);color:#1a1408;font-family:'Orbitron',monospace;font-weight:700;font-size:11px;letter-spacing:2px;cursor:pointer;transition:.2s}
+.gate-btn:hover{background:#e8c552;box-shadow:0 4px 16px rgba(212,175,55,.35)}
+.gate-btn:disabled{opacity:.5;cursor:wait}
+.gate-msg{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);margin-top:12px;min-height:12px}
+.gate-box.deny{animation:gateShake .45s;border-color:var(--fx)}
+.gate-box.deny .gr-core{background:radial-gradient(circle,#fff 0%,var(--fx) 45%,transparent 75%);box-shadow:0 0 18px var(--fx)}
+.gate-box.ok{border-color:#4ade80;box-shadow:0 0 40px rgba(74,222,128,.25)}
+@keyframes gateShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.m-burger{display:none}
+.m-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:190;display:none}
+body.m-nav .m-backdrop{display:block}
+.m-bottomnav{display:none}
+@media(max-width:768px){
+body{padding-bottom:74px}
+.main{padding:10px;gap:8px}
+.topbar{position:sticky;top:0;z-index:120;background:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.45);flex-wrap:wrap;gap:8px;padding:8px 2px 10px}
+.m-burger{display:flex;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--acc);align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0}
+.chip{font-size:8px;padding:6px 8px}
+.clockbox{margin:0 auto}
+.clockbox .c{font-size:17px}
+.clockbox .ms{display:none}
+.clockbox .d{font-size:8px}
+.search{order:9;width:100%;flex-basis:100%;padding:10px 12px}
+.ticons div{width:36px;height:36px}
+.operator b,.operator small{display:none}
+.operator{padding:4px}
+.drop{position:fixed;top:auto;bottom:84px;left:10px;right:10px;width:auto;max-height:62vh;overflow-y:auto}
+.sidebar{display:none;position:fixed;left:0;top:0;bottom:0;width:272px;max-height:none;z-index:200;border-right:1px solid var(--acc);box-shadow:20px 0 60px rgba(0,0,0,.7);animation:drawerIn .25s ease}
+body.m-nav .sidebar{display:flex!important}
+.nitem{padding:12px 10px;font-size:13px}
+.gtop,.gmid,.gbot{grid-template-columns:1fr;gap:8px}
+.agrid{grid-template-columns:1fr 1fr;gap:6px}
+.acard{padding:8px;gap:6px}
+.acard b{font-size:10px}
+.acard small{font-size:8px}
+.sphere-panel{min-height:230px}
+.qbtn{padding:12px 10px;font-size:11px}
+.dyn-row{flex-wrap:wrap}
+.dyn-row input,.dyn-row textarea,.dyn-row select{flex-basis:100%;height:40px;font-size:12px}
+.dyn-btn{width:100%;height:40px}
+.dyn-btn.sec{width:auto;flex:1;height:36px}
+.panel{padding:10px}
+.panel h3{font-size:9px}
+.botbar{display:none}
+.radar-widget{display:none}
+.toast-notification{left:12px;right:12px;max-width:none;top:12px}
+.ir-text{font-size:24px;letter-spacing:8px}
+.intro-reactor{transform:scale(.8)}
+.cmd-palette{width:94vw}
+.cmd-palette-overlay{padding-top:8vh}
+.m-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,var(--panel2),var(--bg));border-top:1px solid var(--line2);padding:6px 8px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+.mn-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--dim);font-size:8px;letter-spacing:1px;font-family:'Rajdhani',sans-serif;cursor:pointer;padding:6px 10px;border-radius:10px}
+.mn-btn i{font-style:normal;font-size:17px;line-height:1}
+.mn-btn:active{background:var(--panel2);color:var(--acc)}
+.mn-talk{width:56px;height:56px;border-radius:50%;border:2px solid var(--acc);background:radial-gradient(circle at 50% 35%,var(--panel2),var(--bg));color:var(--acc);font-size:22px;margin-top:-22px;box-shadow:0 0 18px rgba(212,175,55,.35);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.mn-talk small{font-size:6px;letter-spacing:1px}
+body.talking .mn-talk{border-color:var(--fx);color:#fecaca;background:radial-gradient(circle,#3a0d0d,#200606);box-shadow:0 0 22px rgba(255,51,68,.5);animation:blink 1s infinite}
+.lgrid{grid-template-columns:1fr 1fr}
+.focuscard span{font-size:14px}
+}
+@keyframes drawerIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(max-width:420px){
+.gmid>.panel:last-child{grid-template-columns:1fr}
+.agrid{grid-template-columns:1fr}
+.chip{display:none}
+.clockbox .c{font-size:15px}
+}
 </style>
 </head>
 <body class="st-idle">
-
-<!-- ================= JARVIS BACKGROUND LAYERS ================= -->
 <canvas id="matrixCanvas"></canvas>
 <div class="scanline-overlay"></div>
-<!-- ============================================================ -->
-
-<!-- ================= COMMAND PALETTE (Ctrl+K) ================= -->
 <div class="cmd-palette-overlay" id="cmdPalette">
   <div class="cmd-palette">
     <div class="cmd-palette-header">
@@ -397,9 +418,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
     </div>
   </div>
 </div>
-<!-- ============================================================ -->
-
-<!-- ================= CINEMATIC INTRO ================= -->
 <div class="intro-overlay" id="introOverlay">
     <div class="intro-reactor">
         <div class="ir-ring ir-ring-4"></div>
@@ -415,8 +433,17 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
 </div>
 <div class="particles" id="particles"></div>
 <div class="lightning" id="lightning"></div>
-<!-- =================================================== -->
-
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-box" id="gateBox">
+    <div class="gate-reactor"><div class="gr-ring gr1"></div><div class="gr-ring gr2"></div><div class="gr-core"></div></div>
+    <div class="gate-title">RESTRICTED ACCESS</div>
+    <div class="gate-sub">STATIX SECURITY LOCK • OPERATOR ONLY</div>
+    <div class="gate-field"><span>OPERATOR ID</span><input type="text" id="gateId" class="gate-input" placeholder="ID" autocomplete="off" spellcheck="false"></div>
+    <div class="gate-field"><span>PASSKEY</span><input type="password" id="gatePass" class="gate-input" placeholder="PASSWORD" autocomplete="off" spellcheck="false"></div>
+    <button class="gate-btn" id="gateBtn" onclick="gateUnlock()">⚡ UNLOCK SYSTEM</button>
+    <div class="gate-msg" id="gateMsg">MENUNGGU KREDENSIAL...</div>
+  </div>
+</div>
 <div class="app">
   <aside class="sidebar">
     <div class="logo"><div class="logo-ic"></div><div><b>STATIX</b><small>COMMAND CENTER</small></div><span class="ver">v7.2</span></div>
@@ -456,7 +483,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
       <button class="focusbtn" onclick="sendCommand('mode fokus 25 menit')" title="Focus mode (Ctrl+F)">⚡ Smart Focus</button>
     </div>
   </aside>
-
   <div class="main">
     <header class="topbar">
       <div class="chip"><span class="dot"></span> SYSTEM STATUS • <span id="statusChip" style="color:var(--acc)">OPTIMAL</span></div>
@@ -486,7 +512,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
         <div class="srow"><span>Location</span><b>Banjarbaru</b></div>
       </div>
     </header>
-
     <section class="gtop">
       <div class="panel"><h3>AI CORE OVERVIEW</h3>
         <div class="crow"><div class="ic" style="color:#d4af37">🧠</div><div><b>AI Core</b><small id="rowAI">Groq • Active</small></div></div>
@@ -503,7 +528,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
           <div class="ar-ring ar-ring-3"></div>
           <div class="ar-ring ar-ring-2"></div>
           <div class="ar-ring ar-ring-1"></div>
-          <!-- 🌑 VOID ARC REACTOR CORE (pengganti mask) -->
           <div class="ar-mask void-core" id="voidCore">
             <div class="vc-halo"></div>
             <div class="vc-coils"></div>
@@ -513,13 +537,11 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
             <div class="vc-swirl"></div>
             <div class="vc-pupil"></div>
           </div>
-          <!-- 🌑 END VOID CORE -->
         </div>
         <div id="coreState" class="glow-text">IDLE — STANDBY</div>
       </div>
       <div class="panel"><h3>LIVE INTELLIGENCE FEED <em id="feedLiveBtn" onclick="toggleFeedLive()">● LIVE</em></h3><div id="feedList"></div></div>
     </section>
-
     <section class="gmid">
       <div class="panel"><h3>ACTIVE AGENTS <em id="viewAllBtn" onclick="toggleAgents()">View All ›</em></h3>
         <div class="agrid">
@@ -543,21 +565,18 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
         <button class="qbtn" onclick="openDynPanel('absensi')" title="Absensi otomatis ULM"><span class="qi">✅</span> Absensi ULM</button>
       </div>
     </section>
-
     <section class="dyn-section" id="dynSection">
-<div class="dyn-panel" id="panelKopiKenangan">
-  <h3>☕ KOPI KENANGAN ORDERS <span><span class="dyn-status off" id="kkBadge">IDLE</span> <span class="close" onclick="closeDynPanel('KopiKenangan')">✕</span></span></h3>
-  <p style="font-size:10px;color:var(--dim);margin-bottom:12px">💡 Order dari bot Telegram "Nenek Premium" akan muncul di sini. Klik "Konfirmasi" setelah customer transfer ke QRIS kamu.</p>
-  
-  <div id="kkOrderList" style="max-height:400px;overflow-y:auto">
-    <p style="color:var(--dim);font-size:11px;text-align:center;padding:20px">Belum ada order. Tunggu order masuk dari Telegram...</p>
-  </div>
-  
-  <div class="dyn-actions" style="margin-top:12px">
-    <button class="dyn-btn sec" onclick="refreshKKOrders()">🔄 Refresh</button>
-    <button class="dyn-btn sec" onclick="clearKKOrders()">🗑️ Clear Selesai</button>
-  </div>
-</div>
+      <div class="dyn-panel" id="panelKopiKenangan">
+        <h3>☕ KOPI KENANGAN ORDERS <span><span class="dyn-status off" id="kkBadge">IDLE</span> <span class="close" onclick="closeDynPanel('KopiKenangan')">✕</span></span></h3>
+        <p style="font-size:10px;color:var(--dim);margin-bottom:12px">💡 Order dari bot Telegram "Nenek Premium" akan muncul di sini. Klik "Konfirmasi" setelah customer transfer ke QRIS kamu.</p>
+        <div id="kkOrderList" style="max-height:400px;overflow-y:auto">
+          <p style="color:var(--dim);font-size:11px;text-align:center;padding:20px">Belum ada order. Tunggu order masuk dari Telegram...</p>
+        </div>
+        <div class="dyn-actions" style="margin-top:12px">
+          <button class="dyn-btn sec" onclick="refreshKKOrders()">🔄 Refresh</button>
+          <button class="dyn-btn sec" onclick="clearKKOrders()">🗑️ Clear Selesai</button>
+        </div>
+      </div>
       <div class="dyn-panel" id="panelYoutube"><h3>📺 YOUTUBE API <span><span class="dyn-status off" id="ytBadge">IDLE</span> <span class="close" onclick="closeDynPanel('youtube')">✕</span></span></h3>
         <div class="dyn-row"><input type="text" id="ytQuery" placeholder="Cari video... (contoh: lagu santai untuk belajar)"><button class="dyn-btn" onclick="ytSearch()">🔍 CARI</button></div>
         <div class="dyn-actions"><button class="dyn-btn sec" onclick="ytTrending()">🔥 Trending Indonesia</button><button class="dyn-btn sec" onclick="ytReport()">📊 Laporan Kanal</button></div>
@@ -696,7 +715,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
         </div>
       </div>
     </section>
-
     <section class="gbot">
       <div class="panel"><h3>SYSTEM MONITOR</h3><div class="mrow">
         <div class="gwrap"><svg class="gauge" viewBox="0 0 64 64"><circle class="g-bg" cx="32" cy="32" r="26"/><circle class="g-fg" id="gCpu" cx="32" cy="32" r="26"/></svg><b id="labCpu">--</b><small>CPU</small></div>
@@ -711,7 +729,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
         <div class="lcard" id="lcYt"><div class="ic">📺</div><div><b>YouTube API</b><small>Standby</small></div></div>
       </div></div>
     </section>
-
     <footer class="botbar">
       <div class="bchip">📍 <b>Banjarbaru, Kalsel</b></div>
       <div class="bchip">🌤️ <b id="chipWeather">-</b></div>
@@ -721,8 +738,6 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
     </footer>
   </div>
 </div>
-
-<!-- ================= MINI RADAR (fixed, aman dari layout) ================= -->
 <div class="radar-widget" id="radarWidget" style="position:fixed;bottom:18px;right:18px;z-index:40;pointer-events:none" title="Network scan">
   <div class="radar-circle radar-c1"></div>
   <div class="radar-circle radar-c2"></div>
@@ -731,12 +746,56 @@ button,.qbtn,.dyn-btn,.nitem,.brief{transition:all .2s cubic-bezier(.16,1,.3,1)}
   <div class="radar-dot" style="top:30%;left:60%"></div>
   <div class="radar-dot" style="top:68%;left:26%"></div>
 </div>
-<!-- ======================================================================= -->
-
 <script>
 const $=id=>document.getElementById(id);
-
-/* ================= JARVIS: MATRIX RAIN (fullscreen, subtle) ================= */
+const GATE_ID='YWphbWhzYWt0aWY=';
+const GATE_PW='YXpoYW5hdWZh';
+const gateOk=()=>sessionStorage.getItem('statix_gate_ok')==='1';
+function gateEnc(v){try{return btoa(v);}catch(e){return '';}}
+let gateFails=0;
+function gateDeny(msg){
+  gateFails++;
+  const b=$('gateBox');b.classList.remove('deny');void b.offsetWidth;b.classList.add('deny');
+  const m=$('gateMsg');m.textContent=msg+(gateFails>1?' • PERCOBAAN '+gateFails:'');m.style.color='#ff6b6b';
+  const l=$('lightning');if(l){l.classList.remove('flash');void l.offsetWidth;l.classList.add('flash');}
+  $('gatePass').value='';$('gatePass').focus();
+}
+function gateUnlock(){
+  if(gateOk())return;
+  const id=$('gateId').value.trim();
+  const pw=$('gatePass').value.trim();
+  if(!id||!pw){gateDeny('ID / PASSKEY KOSONG');return;}
+  const m=$('gateMsg');m.textContent='VERIFYING...';m.style.color='var(--acc)';
+  $('gateBtn').disabled=true;
+  setTimeout(()=>{
+    if(gateEnc(id)===GATE_ID&&gateEnc(pw)===GATE_PW){
+      sessionStorage.setItem('statix_gate_ok','1');
+      $('gateBox').classList.add('ok');
+      m.textContent='ACCESS GRANTED • WELCOME, AZHA';m.style.color='#4ade80';
+      try{playUISFX('ping');}catch(e){}
+      try{speakText('Akses diterima. Selamat datang, Azha.');}catch(e){}
+      setTimeout(()=>{
+        const g=$('gateOverlay');g.classList.add('hide');
+        setTimeout(()=>{g.style.display='none';},750);
+        try{showToast('Sistem terbuka. Selamat datang, Bos.','success');}catch(e){}
+      },650);
+    }else{
+      gateDeny('ACCESS DENIED • ID / PASSKEY SALAH');
+    }
+    $('gateBtn').disabled=false;
+  },450);
+}
+(function initGate(){
+  const g=$('gateOverlay');
+  if(gateOk()){g.style.display='none';return;}
+  $('gateId').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('gatePass').focus();}});
+  $('gatePass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gateUnlock();}});
+  setTimeout(()=>{try{$('gateId').focus();}catch(e){}},6800);
+  g.addEventListener('click',e=>{if(e.target===g)$('gateId').focus();});
+  document.addEventListener('keydown',e=>{
+    if(!gateOk()&&(e.ctrlKey||e.metaKey)&&['m','f','k'].includes((e.key||'').toLowerCase())){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
 (function initMatrix(){
   const canvas=document.getElementById('matrixCanvas');
   if(!canvas)return;
@@ -768,8 +827,6 @@ const $=id=>document.getElementById(id);
   }
   draw();
 })();
-
-/* ================= JARVIS: COMMAND PALETTE (Ctrl+K) ================= */
 (function initCommandPalette(){
   const overlay=document.getElementById('cmdPalette');
   const searchInput=document.getElementById('cmdSearch');
@@ -809,8 +866,6 @@ const $=id=>document.getElementById(id);
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.classList.contains('open')?close():open();}
   });
 })();
-
-/* ================= JARVIS: RIPPLE CLICK ================= */
 (function initRipple(){
   document.addEventListener('click',e=>{
     const btn=e.target.closest('.qbtn,.dyn-btn,.brief,.nitem,.talk');
@@ -826,8 +881,6 @@ const $=id=>document.getElementById(id);
     setTimeout(()=>ripple.remove(),600);
   });
 })();
-
-/* ================= JARVIS: RADAR BLIPS ================= */
 (function initRadar(){
   const radar=document.getElementById('radarWidget');
   if(!radar)return;
@@ -840,8 +893,6 @@ const $=id=>document.getElementById(id);
     setTimeout(()=>dot.remove(),3000);
   },2600);
 })();
-
-/* ================= JARVIS: SUBTLE PARALLAX REACTOR ================= */
 (function initParallax(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const r=document.querySelector('.arc-reactor');
@@ -857,8 +908,6 @@ const $=id=>document.getElementById(id);
     requestAnimationFrame(anim);
   })();
 })();
-
-/* ================= JARVIS: FIRST-RUN TIPS ================= */
 (function initTips(){
   try{
     if(localStorage.getItem('statix_tips_shown'))return;
@@ -867,8 +916,6 @@ const $=id=>document.getElementById(id);
     localStorage.setItem('statix_tips_shown','1');
   }catch(e){}
 })();
-
-/* ================= CINEMATIC BOOT ================= */
 function generateIntroCoils(){
   const c=document.getElementById('irCoils');
   if(c){for(let i=0;i<10;i++){
@@ -906,12 +953,17 @@ function playBootSound(){
 }
 function speakText(text){
   return new Promise(res=>{
+    let done=false;
+    const finish=()=>{if(!done){done=true;res();}};
+    setTimeout(finish,3000);
     if('speechSynthesis' in window){
-      const u=new SpeechSynthesisUtterance(text);
-      u.lang='id-ID';u.rate=.9;u.pitch=.9;
-      u.onend=()=>res();u.onerror=()=>res();
-      speechSynthesis.speak(u);
-    }else res();
+      try{
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='id-ID';u.rate=.9;u.pitch=.9;
+        u.onend=finish;u.onerror=finish;
+        speechSynthesis.speak(u);
+      }catch(e){finish();}
+    }else finish();
   });
 }
 async function playBootSequence(){
@@ -930,8 +982,13 @@ async function playBootSequence(){
   setTimeout(()=>{ov.style.display='none';},1300);
 }
 window.addEventListener('load',()=>{setTimeout(playBootSequence,400);});
-
-/* ================= PARTICLES ================= */
+setTimeout(()=>{
+  const ov=document.getElementById('introOverlay');
+  if(ov&&ov.style.display!=='none'){
+    ov.classList.add('hidden');
+    setTimeout(()=>{ov.style.display='none';},1300);
+  }
+},12000);
 (function(){
   const c=document.getElementById('particles');
   for(let i=0;i<40;i++){
@@ -943,8 +1000,6 @@ window.addEventListener('load',()=>{setTimeout(playBootSequence,400);});
     c.appendChild(p);
   }
 })();
-
-/* ================= DOOM LIGHTNING (SERING) ================= */
 (function(){
   const el=document.getElementById('lightning');
   if(!el)return;
@@ -956,8 +1011,6 @@ window.addEventListener('load',()=>{setTimeout(playBootSequence,400);});
   }
   setTimeout(strike,1800);
 })();
-
-/* ================= TOAST ================= */
 function showToast(msg,type){
   type=type||'info';
   const t=document.createElement('div');
@@ -970,17 +1023,12 @@ function showToast(msg,type){
     setTimeout(()=>t.remove(),320);
   },3500);
 }
-
-/* ================= SHORTCUTS ================= */
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.key.toLowerCase()==='m'){e.preventDefault();toggleTalk();}
   if(e.ctrlKey&&e.key.toLowerCase()==='f'){e.preventDefault();sendCommand('mode fokus 25 menit');}
   if(e.key==='Escape'){sendCommand('stop');}
 });
-
-/* ================= AGENT STATUS ================= */
 function updateAgentStatus(id,on){const el=$(id);if(el)el.classList.toggle('active',!!on);}
-
 let turns=0,tools=0,lastStatus='',rec=null,chunks=[],streaming=false,micStream=null;
 let unread=0,lastNotif='',pausedFeed=false,pausedTime=false,pollTimer=null;
 const sessionStart=new Date();
@@ -1006,7 +1054,6 @@ const D=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],M=['Januari',
 const p2=n=>String(n).padStart(2,'0');
 function tick(){const n=new Date();$('clock').textContent=p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());$('dateStr').textContent=D[n.getDay()]+', '+n.getDate()+' '+M[n.getMonth()]+' '+n.getFullYear();}
 setInterval(tick,1000);tick();
-/* JARVIS: millisecond ticker (smooth, separate element) */
 (function(){
   const ms=$('clockMs');
   if(!ms)return;
@@ -1038,15 +1085,12 @@ function setTheme(v){document.body.classList.remove('theme-purple','theme-navy',
 function cariLaguSpotify(){const q=prompt('🎵 Judul lagu / artis?');if(q&&q.trim())sendCommand('cari '+q.trim()+' di spotify','Quick Spotify');}
 function cariJurnalCustom(){const q=prompt('📚 Topik jurnal?');if(q&&q.trim())sendCommand('cari jurnal '+q.trim(),'Quick Scholar');}
 function runPythonSandbox(){const code=prompt('🐍 Masukkan kode Python untuk dijalankan di Sandbox:\n(Jangan gunakan os.system, eval, exec, atau network)');if(code&&code.trim())sendCommand('jalankan python '+code.trim(),'Python Sandbox');}
-
 const coils=document.getElementById('arCoils');
 if(coils){for(let i=0;i<10;i++){const c=document.createElement('div');c.className='ar-coil';c.style.transform=`rotate(${i*36}deg) translateY(-48px)`;coils.appendChild(c);}}
-
 const CIRC=163.4;
 function setG(id,p){$(id).style.strokeDashoffset=CIRC*(1-Math.min(100,Math.max(0,p))/100);}
 const CHARS='!<>-_\\/[]{}—=+*^?#01';
 function scramble(el,text){let f=0;const t=14;const iv=setInterval(()=>{f++;el.textContent=text.split('').map((c,i)=>i<(f/t)*text.length?c:CHARS[Math.floor(Math.random()*CHARS.length)]).join('');if(f>=t){clearInterval(iv);el.textContent=text;}},30);}
-
 async function poll(){
   try{
     const r=await fetch('/status');const d=await r.json();
@@ -1097,7 +1141,6 @@ async function poll(){
   }catch(e){$('chipNet').textContent='Offline';}
 }
 pollTimer=setInterval(poll,1500);poll();
-
 const cv=$('spark'),cx=cv.getContext('2d');let ph=0;
 function drawSpark(){
   cx.clearRect(0,0,cv.width,cv.height);
@@ -1111,7 +1154,6 @@ function drawSpark(){
   cx.stroke();cx.shadowBlur=0;ph+=0.03;requestAnimationFrame(drawSpark);
 }
 drawSpark();
-
 async function sendCommand(text,src){
   text=(text||'').trim();if(!text)return;
   turns++;tools++;$('turnCount').textContent=turns;$('toolCount').textContent=tools;
@@ -1169,49 +1211,39 @@ function showResult(id,content,isError){
   else if(typeof content==='object'&&content!==null){el.innerHTML='<pre style="color:var(--acc);font-size:9px;margin:0;white-space:pre-wrap">'+JSON.stringify(content,null,2)+'</pre>';}
   else{el.innerHTML='<p>'+String(content).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p>';}
 }
-
-async function doAbsensiULM() {
-  const sel = $('absenMatkul');
-  const custom = $('absenCustom') ? $('absenCustom').value.trim() : '';
-  const matkul = custom || (sel ? sel.value : '');
-  if (!matkul) {
-    showToast('Pilih dulu mata kuliah dari dropdown!', 'error');
-    return;
-  }
-  addFeed('✅', 'Absensi ULM', 'Matkul: ' + matkul, 'CMD');
-  $('absenBadge').textContent = 'PROCESSING';
-  $('absenBadge').className = 'dyn-status rec';
-  const resEl = $('absenResult');
+async function doAbsensiULM(){
+  const sel=$('absenMatkul');
+  const custom=$('absenCustom')?$('absenCustom').value.trim():'';
+  const matkul=custom||(sel?sel.value:'');
+  if(!matkul){showToast('Pilih dulu mata kuliah dari dropdown!','error');return;}
+  addFeed('✅','Absensi ULM','Matkul: '+matkul,'CMD');
+  $('absenBadge').textContent='PROCESSING';
+  $('absenBadge').className='dyn-status rec';
+  const resEl=$('absenResult');
   resEl.classList.add('show');
-  resEl.innerHTML = '<p style="color:var(--acc)">⏳ Memproses absensi <b>' + matkul + '</b>...<br>Login SIMARI → Portal Akademik → Presensi → klik Hadir</p>';
-
-  try {
-    const r = await fetch('/api/command', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ command: 'absen matkul ' + matkul })
-    });
-    const d = await r.json();
-    if (d.status === 'success') {
-      $('absenBadge').textContent = 'DONE';
-      $('absenBadge').className = 'dyn-status on';
-      showResult('absenResult', d.response || '✅ Absensi berhasil diproses.');
-      showToast('Absensi ' + matkul + ' berhasil!', 'success');
-      addFeed('✅', 'Absen berhasil', matkul, 'OK');
-    } else {
-      $('absenBadge').textContent = 'ERROR';
-      $('absenBadge').className = 'dyn-status off';
-      showResult('absenResult', d.message || 'Gagal memproses absensi.', true);
-      showToast('Gagal absen', 'error');
+  resEl.innerHTML='<p style="color:var(--acc)">⏳ Memproses absensi <b>'+matkul+'</b>...<br>Login SIMARI → Portal Akademik → Presensi → klik Hadir</p>';
+  try{
+    const r=await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command:'absen matkul '+matkul})});
+    const d=await r.json();
+    if(d.status==='success'){
+      $('absenBadge').textContent='DONE';
+      $('absenBadge').className='dyn-status on';
+      showResult('absenResult',d.response||'✅ Absensi berhasil diproses.');
+      showToast('Absensi '+matkul+' berhasil!','success');
+      addFeed('✅','Absen berhasil',matkul,'OK');
+    }else{
+      $('absenBadge').textContent='ERROR';
+      $('absenBadge').className='dyn-status off';
+      showResult('absenResult',d.message||'Gagal memproses absensi.',true);
+      showToast('Gagal absen','error');
     }
-  } catch (e) {
-    $('absenBadge').textContent = 'ERROR';
-    $('absenBadge').className = 'dyn-status off';
-    showResult('absenResult', '❌ Error koneksi server: ' + e.message, true);
-    showToast('Gagal terhubung ke server', 'error');
+  }catch(e){
+    $('absenBadge').textContent='ERROR';
+    $('absenBadge').className='dyn-status off';
+    showResult('absenResult','❌ Error koneksi server: '+e.message,true);
+    showToast('Gagal terhubung ke server','error');
   }
 }
-
 async function ytSearch(){
   const q=$('ytQuery').value.trim();
   if(!q){showToast('Query kosong','error');return;}
@@ -1258,7 +1290,6 @@ async function ytReport(){
   const d=await sendToolCommand('yt_report',{});
   showResult('ytResult',(typeof d.result==='string')?d.result:JSON.stringify(d.result||{},null,2));
 }
-
 async function openDocument(){
   const path=cleanPath($('docPath').value);$('docPath').value=path;
   if(!path){showToast('Path dokumen kosong','error');return;}
@@ -1390,7 +1421,7 @@ async function runStatTest(){
       else if(Array.isArray(r[k]))out+='• '+k+': ['+r[k].join(', ')+']\n';
       else if(r[k]!==null&&r[k]!==undefined)out+='• '+k+': '+r[k]+'\n';
     }
-    out+='\n━'.repeat(40)+'\n';
+    out+='\n'+'━'.repeat(40)+'\n';
     out+='📌 INTERPRETASI:\n';
     const interp=r.interpretation||'-';
     if(interp.includes('✅')||interp.includes('NORMAL')||interp.includes('BERBEDA')||interp.includes('ADA')){out+='<span class="interpret-ok">'+interp+'</span>';}
@@ -1491,8 +1522,6 @@ async function guiStatus(){
   const d=await sendToolCommand('gui_agent_status',{});
   showResult('guiResult',JSON.stringify(d.result||{},null,2));
 }
-
-/* ================= UI SFX ================= */
 let audioCtx=null;
 function getAudioCtx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();return audioCtx;}
 function playUISFX(type){
@@ -1516,42 +1545,29 @@ function playUISFX(type){
 }
 document.addEventListener('mouseover',(e)=>{if(e.target.matches('.qbtn, .dyn-btn, .nav .nitem, .micbtn, .talk'))playUISFX('swoosh');});
 document.addEventListener('click',(e)=>{if(e.target.matches('.dyn-btn, .qbtn'))playUISFX('ping');});
-
 addFeed('🚀','STATIX v7.2 Command Center online','Doom Latveria theme active','LIVE');
 addTime('System boot','STATIX v7.2 FINAL');
 renderBadge();
-
-/* ================= KOPI KENANGAN ORDERS ================= */
-async function refreshKKOrders() {
-  try {
-    const r = await fetch('/api/kk_orders');
-    const d = await r.json();
-    if (d.status === 'success' && d.orders) {
-      renderKKOrders(d.orders);
-    }
-  } catch (e) {
-    console.error('Gagal load orders:', e);
-  }
+async function refreshKKOrders(){
+  try{
+    const r=await fetch('/api/kk_orders');
+    const d=await r.json();
+    if(d.status==='success'&&d.orders){renderKKOrders(d.orders);}
+  }catch(e){console.error('Gagal load orders:',e);}
 }
-
-function renderKKOrders(orders) {
-  const list = document.getElementById('kkOrderList');
-  if (!orders || orders.length === 0) {
-    list.innerHTML = '<p style="color:var(--dim);font-size:11px;text-align:center;padding:20px">Belum ada order. Tunggu order masuk dari Telegram...</p>';
+function renderKKOrders(orders){
+  const list=document.getElementById('kkOrderList');
+  if(!orders||orders.length===0){
+    list.innerHTML='<p style="color:var(--dim);font-size:11px;text-align:center;padding:20px">Belum ada order. Tunggu order masuk dari Telegram...</p>';
     return;
   }
-  
-  orders.sort((a, b) => new Date(b.received_at) - new Date(a.received_at));
-  
-  let html = '';
-  orders.forEach(order => {
-    const details = order.details || {};
-    const statusColor = order.status === 'pending_payment' ? 'var(--fx)' : 
-                        order.status === 'confirmed' ? '#4ade80' : 'var(--acc)';
-    const statusText = order.status === 'pending_payment' ? '⏳ Menunggu Konfirmasi' : 
-                       order.status === 'confirmed' ? '✅ Dikonfirmasi' : order.status;
-    
-    html += `
+  orders.sort((a,b)=>new Date(b.received_at)-new Date(a.received_at));
+  let html='';
+  orders.forEach(order=>{
+    const details=order.details||{};
+    const statusColor=order.status==='pending_payment'?'var(--fx)':order.status==='confirmed'?'#4ade80':'var(--acc)';
+    const statusText=order.status==='pending_payment'?'⏳ Menunggu Konfirmasi':order.status==='confirmed'?'✅ Dikonfirmasi':order.status;
+    html+=`
       <div style="border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:var(--panel)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
           <b style="color:var(--acc);font-size:12px">${order.order_id}</b>
@@ -1561,60 +1577,81 @@ function renderKKOrders(orders) {
           👤 ${order.customer} | 🕐 ${new Date(order.received_at).toLocaleString('id-ID')}
         </div>
         <div style="font-size:11px;color:var(--txt);line-height:1.6">
-          🍵 <b>${details.item || '-'}</b><br>
-          📏 Ukuran: ${details.size || '-'}<br>
-          🍬 Gula: ${details.sugar || '-'}<br>
-          🧊 Es: ${details.ice || '-'}<br>
-          📍 Outlet: ${details.outlet || '-'}<br>
-          📝 Catatan: ${details.note || '-'}
+          🍵 <b>${details.item||'-'}</b><br>
+          📏 Ukuran: ${details.size||'-'}<br>
+          🍬 Gula: ${details.sugar||'-'}<br>
+          🧊 Es: ${details.ice||'-'}<br>
+          📍 Outlet: ${details.outlet||'-'}<br>
+          📝 Catatan: ${details.note||'-'}
         </div>
-        ${order.status === 'pending_payment' ? `
+        ${order.status==='pending_payment'?`
           <button class="dyn-btn" style="margin-top:8px;width:100%" onclick="confirmKKOrder('${order.order_id}')">
             ✅ Konfirmasi Pembayaran
           </button>
-        ` : ''}
+        `:''}
       </div>
     `;
   });
-  
-  list.innerHTML = html;
-  document.getElementById('kkBadge').textContent = `${orders.length} ORDER`;
-  document.getElementById('kkBadge').className = 'dyn-status on';
+  list.innerHTML=html;
+  document.getElementById('kkBadge').textContent=`${orders.length} ORDER`;
+  document.getElementById('kkBadge').className='dyn-status on';
 }
-
-async function confirmKKOrder(orderId) {
-  if (!confirm(`Konfirmasi order ${orderId}?`)) return;
-  
-  try {
-    const r = await fetch('/api/kk_order_confirm', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ order_id: orderId })
-    });
-    const d = await r.json();
-    if (d.status === 'success') {
-      showToast(`Order ${orderId} dikonfirmasi!`, 'success');
-      refreshKKOrders();
-    } else {
-      showToast('Gagal konfirmasi order', 'error');
-    }
-  } catch (e) {
-    showToast('Error koneksi server', 'error');
-  }
+async function confirmKKOrder(orderId){
+  if(!confirm(`Konfirmasi order ${orderId}?`))return;
+  try{
+    const r=await fetch('/api/kk_order_confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_id:orderId})});
+    const d=await r.json();
+    if(d.status==='success'){showToast(`Order ${orderId} dikonfirmasi!`,'success');refreshKKOrders();}
+    else{showToast('Gagal konfirmasi order','error');}
+  }catch(e){showToast('Error koneksi server','error');}
 }
-
-function clearKKOrders() {
-  if (!confirm('Hapus semua order yang sudah selesai?')) return;
+function clearKKOrders(){
+  if(!confirm('Hapus semua order yang sudah selesai?'))return;
   refreshKKOrders();
-  showToast('Order selesai dibersihkan', 'success');
+  showToast('Order selesai dibersihkan','success');
 }
-
-setInterval(refreshKKOrders, 10000);
+setInterval(refreshKKOrders,10000);
 refreshKKOrders();
-/* ========================================================== */
-
-console.log('%c STATIX v7.2 ULTIMATE ', 'background:#d4af37;color:#0a0f0a;font-size:18px;font-weight:bold;padding:8px;border-radius:4px;');
-console.log('%c JARVIS-LEVEL UI • VOID ARC REACTOR ', 'background:#00ff41;color:#000;font-size:12px;padding:4px;');
+(function initMobile(){
+  const mv=document.querySelector('meta[name="viewport"]');
+  if(mv&&!/viewport-fit/.test(mv.content))mv.content+=', viewport-fit=cover';
+  const bd=document.createElement('div');bd.className='m-backdrop';document.body.appendChild(bd);
+  const closeNav=()=>document.body.classList.remove('m-nav');
+  bd.addEventListener('click',closeNav);
+  const burger=document.createElement('div');burger.className='m-burger';burger.textContent='☰';
+  burger.addEventListener('click',e=>{e.stopPropagation();document.body.classList.toggle('m-nav');});
+  const tb=document.querySelector('.topbar');tb.insertBefore(burger,tb.firstChild);
+  const nav=document.createElement('nav');nav.className='m-bottomnav';
+  nav.innerHTML=
+    '<button class="mn-btn" data-mn="home"><i>🛰️</i>HOME</button>'+
+    '<button class="mn-btn" data-mn="core"><i>🧠</i>CORE</button>'+
+    '<button class="mn-btn mn-talk" data-mn="talk">🎤<small>TALK</small></button>'+
+    '<button class="mn-btn" data-mn="focus"><i>⚡</i>FOCUS</button>'+
+    '<button class="mn-btn" data-mn="menu"><i>☰</i>MENU</button>';
+  document.body.appendChild(nav);
+  nav.addEventListener('click',e=>{
+    const b=e.target.closest('[data-mn]');if(!b)return;
+    const k=b.dataset.mn;
+    if(k==='home')window.scrollTo({top:0,behavior:'smooth'});
+    else if(k==='core'){const p=document.getElementById('corePanel');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});}
+    else if(k==='talk')toggleTalk();
+    else if(k==='focus')sendCommand('mode fokus 25 menit');
+    else if(k==='menu')document.body.classList.toggle('m-nav');
+  });
+  document.querySelector('.sidebar').addEventListener('click',e=>{
+    if(e.target.closest('.nitem,.micbtn,.focusbtn'))setTimeout(closeNav,250);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
+  const qc=document.querySelector('.gmid>.panel:last-child');
+  if(qc&&!document.getElementById('qcBrief')){
+    const b=document.createElement('button');b.className='qbtn';b.id='qcBrief';
+    b.innerHTML='<span class="qi">▶</span> Executive Briefing';
+    b.onclick=()=>sendCommand('status laptop');
+    qc.appendChild(b);
+  }
+})();
+console.log('%c STATIX v7.2 ULTIMATE ','background:#d4af37;color:#0a0f0a;font-size:18px;font-weight:bold;padding:8px;border-radius:4px;');
+console.log('%c JARVIS-LEVEL UI • VOID ARC REACTOR ','background:#00ff41;color:#000;font-size:12px;padding:4px;');
 </script>
 </body>
 </html>
